@@ -42,6 +42,8 @@ h3 {
 abbr {
     color: var(--accent-hover);
     text-decoration: none;
+    font-style: normal;
+    cursor: help;
 }
 
 ul {
