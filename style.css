@@ -1,11 +1,12 @@
 /* --- 1. Variables & Reset --- */
 :root {
-    --bg-color: #0f172a;       /* Gris très foncé / Bleu nuit */
-    --card-bg: #1e293b;        /* Gris un peu plus clair pour les blocs */
-    --text-color: #f8fafc;     /* Blanc cassé pour le texte principal */
-    --text-muted: #94a3b8;     /* Gris clair pour les sous-titres */
-    --accent-color: #38bdf8;   /* Bleu clair / Cyan (touche technique) */
-    --accent-hover: #ecb707;   /* Orange au survol */
+    --bg-color: #0f172a;       /* Bleu nuit */
+    --card-bg: #1e293b;        /* Fond des blocs */
+    --text-color: #f8fafc;     /* Texte principal */
+    --text-muted: #94a3b8;     /* Sous-titres */
+    --accent-color: #38bdf8;   /* Cyan */
+    --accent-hover: #ecb707;   /* Jaune-orange au survol */
+    --border-color: #334155;
     --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -15,14 +16,9 @@
     box-sizing: border-box;
 }
 
-a {
-    color: #73cbcc;
-}
-
-abbr {
-  color: #ecb707;
-  text-decoration: none;
-  font-style: italic;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* Compense le header fixe */
 }
 
 body {
@@ -32,15 +28,57 @@ body {
     line-height: 1.6;
 }
 
+a {
+    color: #73cbcc;
+}
+
+h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+abbr {
+    color: var(--accent-hover);
+    text-decoration: none;
+}
+
 ul {
-    list-style: none; /* Supprime les puces si besoin */
-    padding: 0;
+    list-style: none;
 }
 
 li {
-    text-align: center; /* Centre le texte ou les images à l'intérieur du li */
+    text-align: center;
 }
 
+/* Classes utilitaires (remplacent les style="..." du HTML) */
+.text-center {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.text-justify {
+    text-align: justify;
+}
+
+.hidden {
+    display: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- 2. Header & Navigation --- */
 header {
     position: fixed;
     top: 0;
@@ -48,10 +86,9 @@ header {
     width: 100%;
     z-index: 1000;
     background-color: rgba(15, 23, 42, 0.95);
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid var(--border-color);
 }
 
-/* --- 2. Navigation --- */
 nav {
     display: flex;
     justify-content: space-between;
@@ -68,7 +105,6 @@ nav .logo a {
 
 nav ul {
     display: flex;
-    list-style: none;
     gap: 1.5rem;
 }
 
@@ -84,9 +120,11 @@ nav ul li a.active {
     color: var(--accent-hover);
 }
 
-/* Case cachée et bouton burger masqué sur grand écran */
+/* Case cachée mais accessible au clavier */
 .menu-toggle {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .burger-btn {
@@ -97,7 +135,12 @@ nav ul li a.active {
     user-select: none;
 }
 
-/* --- 3. Hero Section --- */
+.menu-toggle:focus-visible + .burger-btn {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 4px;
+}
+
+/* --- 3. Hero --- */
 .hero {
     display: flex;
     flex-direction: column;
@@ -105,15 +148,15 @@ nav ul li a.active {
     justify-content: center;
     text-align: center;
     min-height: 80vh;
-    padding: 2rem 1rem;
-    background: radial-gradient(circle at center, #1e293b 0%, var(--bg-color) 70%);
+    padding: 7rem 1rem 3rem; /* Remplace les <br /> du haut */
+    background: radial-gradient(circle at center, var(--card-bg) 0%, var(--bg-color) 70%);
 }
 
 .hero h1 {
     font-size: 2.8rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--text-color);
+    margin-bottom: 1.5rem;
+    color: var(--accent-hover);
 }
 
 .hero h2 {
@@ -127,7 +170,17 @@ nav ul li a.active {
     font-size: 1.1rem;
     color: var(--text-muted);
     max-width: 600px;
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-list {
     margin-bottom: 2rem;
+}
+
+.hero-img {
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
 }
 
 /* --- 4. Boutons --- */
@@ -164,50 +217,24 @@ nav ul li a.active {
 }
 
 .btn-secondary:hover {
-    background-color: #334155;
+    background-color: var(--border-color);
     border-color: #64748b;
 }
 
-/* --- 5. Responsive & Menu Burger (CSS pur) --- */
-@media (max-width: 768px) {
-    .burger-btn {
-        display: block;
-    }
-
-    nav ul {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        flex-direction: column;
-        align-items: center;
-        gap: 0;
-        background-color: #0f172a;
-        border-bottom: 1px solid #334155;
-        padding: 0.5rem 0;
-    }
-
-    nav ul li {
-        width: 100%;
-    }
-
-    nav ul li a {
-        display: block;
-        padding: 0.8rem 1rem;
-    }
-
-    /* Affiche le menu quand la case est cochée */
-    .menu-toggle:checked ~ ul {
-        display: flex;
-    }
-
-    .hero h1 {
-        font-size: 2.2rem;
-    }
+.btn-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
 }
 
-/* --- 6. Sections Générales --- */
+.btn-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* --- 5. Sections générales --- */
 .section {
     padding: 4rem 5%;
     max-width: 1100px;
@@ -219,7 +246,6 @@ nav ul li a.active {
     color: var(--text-color);
     margin-bottom: 2rem;
     text-align: center;
-    position: relative;
 }
 
 .section-title::after {
@@ -232,7 +258,7 @@ nav ul li a.active {
     border-radius: 2px;
 }
 
-/* --- 7. Grille et Cartes À propos --- */
+/* --- 6. Cartes À propos --- */
 .about-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -244,13 +270,17 @@ nav ul li a.active {
     background-color: var(--card-bg);
     padding: 1.5rem;
     border-radius: 8px;
-    border: 1px solid #334155;
+    border: 1px solid var(--border-color);
 }
 
 .about-card h3 {
     color: var(--accent-color);
     margin-bottom: 1rem;
     font-size: 1.25rem;
+}
+
+.about-card h4 {
+    margin-top: 1rem;
 }
 
 .about-card p {
@@ -263,12 +293,17 @@ nav ul li a.active {
     margin-bottom: 0;
 }
 
-/* --- 8. Tags de compétences --- */
+.veille-list {
+    margin-top: 1.5rem;
+}
+
+/* --- 7. Tags de compétences --- */
 .about-skills {
     background-color: var(--card-bg);
     padding: 1.5rem;
     border-radius: 8px;
-    border: 1px solid #334155;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem; /* Remplace les <br /> entre les blocs */
 }
 
 .about-skills h3 {
@@ -294,105 +329,11 @@ nav ul li a.active {
 }
 
 .tag:hover {
-    background-color: #ecb707;
+    background-color: var(--accent-hover);
     color: #0b1120;
 }
 
-/* --- 9. Section Projets --- */
-.section-subtitle {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 1rem;
-    margin-bottom: 2.5rem;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-}
-
-.project-card {
-    background-color: var(--card-bg);
-    border: 1px solid #334155;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1.5rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.project-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-color);
-}
-
-.project-header {
-    margin-bottom: 1rem;
-}
-
-.project-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent-color);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.project-header h3 {
-    color: var(--text-color);
-    font-size: 1.2rem;
-    line-height: 1.4;
-}
-
-.project-description {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 1.2rem;
-    line-height: 1.5;
-}
-
-.project-techs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
-}
-
-.tech {
-    background-color: #0f172a;
-    color: #cbd5e1;
-    font-size: 0.75rem;
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    border: 1px solid #334155;
-}
-
-.project-footer {
-    border-top: 1px solid #334155;
-    padding-top: 1rem;
-}
-
-.btn-link {
-    color: var(--accent-color);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: color 0.2s ease;
-}
-
-.btn-link:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-}
-
-/* --- Formulaire de contact --- */
+/* --- 8. Formulaire de contact --- */
 #contact .about-card {
     max-width: 500px;
     margin: 0 auto;
@@ -420,7 +361,7 @@ nav ul li a.active {
     padding: 0.5rem 0.75rem;
     background-color: var(--bg-color);
     color: var(--text-color);
-    border: 1px solid #334155;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     font-family: var(--font-family);
     font-size: 0.9rem;
@@ -483,10 +424,10 @@ nav ul li a.active {
     transform: translateY(1px);
 }
 
-/* --- 10. Footer --- */
+/* --- 9. Footer --- */
 .footer {
-    background-color: #0b1120; /* Légèrement plus foncé que le fond principal */
-    border-top: 1px solid #334155;
+    background-color: #0b1120;
+    border-top: 1px solid var(--border-color);
     padding: 2rem 5%;
     margin-top: 4rem;
     text-align: center;
@@ -498,19 +439,40 @@ nav ul li a.active {
     margin-bottom: 0.5rem;
 }
 
-.footer-links {
-    margin-top: 0.8rem;
-}
+/* --- 10. Responsive & menu burger (toujours en dernier) --- */
+@media (max-width: 768px) {
+    .burger-btn {
+        display: block;
+    }
 
-.footer-links a {
-    color: var(--accent-color);
-    text-decoration: none;
-    margin: 0 0.4rem;
-    transition: color 0.2s ease;
-}
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        background-color: var(--bg-color);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.5rem 0;
+    }
 
-.footer-links a:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-}
+    nav ul li {
+        width: 100%;
+    }
 
+    nav ul li a {
+        display: block;
+        padding: 0.8rem 1rem;
+    }
+
+    .menu-toggle:checked ~ ul {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
